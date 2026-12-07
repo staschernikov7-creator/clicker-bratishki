@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой Кликер</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>Кликер Братишки</h1>
+        <p>Кликов: <span id="score">0</span></p>
+        <button id="clickBtn">ЖМИ МЕНЯ!</button>
+        
+        <div id="prize-container" class="hidden">
+            <h2>ТЫ ПОЛУЧИЛ ПРИЗ! 🎁</h2>
+            <p id="prize-text">Какой-то приз</p>
+        </div>
+    </div>
+
+    <script>
+        // Начальное количество кликов
+        let clicks = 0;
+        
+        // Получаем элементы со страницы
+        const scoreElement = document.getElementById('score');
+        const clickBtn = document.getElementById('clickBtn');
+        const prizeContainer = document.getElementById('prize-container');
+        const prizeText = document.getElementById('prize-text');
+
+        // Что происходит при клике
+        clickBtn.addEventListener('click', () => {
+            clicks++;
+            scoreElement.textContent = clicks;
+
+            // Проверяем, не пора ли давать приз
+            if (clicks === 10) {
+                showPrize("Стикер 'Молодец' ⭐");
+            } else if (clicks === 50) {
+                showPrize("Мишка Тедди 🧸");
+            } else if (clicks === 100) {
+                showPrize("Золотая медаль 🏅");
+            } else if (clicks === 500) {
+                showPrize("Секретный приз: Ты крут! 🚀");
+            }
+        });
+
+        // Функция показа приза
+        function showPrize(text) {
+            prizeText.textContent = text;
+            prizeContainer.classList.remove('hidden');
+            
+            // Через 3 секунды скрываем окно с призом
+            setTimeout(() => {
+                prizeContainer.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
